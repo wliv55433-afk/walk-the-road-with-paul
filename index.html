@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk the Road with Paul</title>
+<style>
+  :root{--bg:#f5f0e6;--paper:#fffdf8;--ink:#203d38;--muted:#66736b;--gold:#a77933;--line:#ddd5c5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;line-height:1.65}
+  button,textarea,.small,.eyebrow,nav,footer{font-family:Arial,sans-serif}
+  button{cursor:pointer}
+  button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c39b50;outline-offset:4px}
+  header{background:#193e38;color:#fff8e9;padding:64px 24px 46px;text-align:center;position:relative;overflow:hidden}
+  header:before{content:"";position:absolute;width:600px;height:600px;border:1px solid #d3b27333;border-radius:50%;top:-410px;left:calc(50% - 300px);box-shadow:0 0 0 65px #d3b27308,0 0 0 130px #d3b27306}
+  header>*{position:relative}
+  .eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:3px;color:#dfbd7d}
+  h1{font-weight:normal;font-size:clamp(40px,7vw,76px);line-height:1.08;margin:22px 0}
+  header p{max-width:650px;margin:18px auto;font-size:19px;color:#e2e7d9}
+  .hero-line{font-style:italic}
+  .wrap{max-width:1060px;margin:auto;padding:28px 24px 52px}
+  .intro{text-align:center;max-width:760px;margin:0 auto 28px}
+  .intro h2{font-size:28px;font-weight:normal;margin-bottom:10px}
+  .small{font-size:13px;color:var(--muted)}
+  .map-card{background:#e9e2d2;border:1px solid var(--line);border-radius:12px;padding:22px}
+  .map-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+  .map-heading h2{font-size:22px;font-weight:normal;margin:0}
+  .map{width:100%;height:auto;display:block;margin:12px 0}
+  .map text{font-family:Arial,sans-serif}
+  nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  nav button{background:#fffaf0;border:1px solid #c9c0ab;border-radius:7px;padding:12px 6px;color:var(--ink);font-size:13px}
+  nav button span{display:block;font-size:11px;opacity:.75}
+  nav button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+  .progress{display:flex;align-items:center;gap:14px;margin-top:18px}
+  progress{width:160px;height:10px;accent-color:var(--ink)}
+  .study{margin-top:25px;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+  .banner{background:#24483f;color:#fff8e8;padding:34px 38px}
+  .banner h2{font-weight:normal;font-size:clamp(31px,5vw,46px);line-height:1.15;margin:13px 0}
+  .banner .theme{font-size:20px;max-width:730px;margin-bottom:0;color:#e6e7d8}
+  .body{padding:30px 38px}
+  .reading{background:#f1ebdd;border-left:3px solid var(--gold);padding:15px 18px}
+  .reading a{color:var(--ink);text-underline-offset:3px}
+  .label{font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:1.6px;color:#8b692f}
+  .columns{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+  h3{font-size:23px;font-weight:normal;margin:5px 0 12px}
+  ol{padding-left:21px;margin-top:0}
+  li{margin-bottom:12px}
+  .practice{background:#edf0e7;border:1px solid #d4ddce;border-radius:7px;padding:20px;margin:22px 0}
+  .practice p{margin:6px 0 0}
+  blockquote{border-left:3px solid var(--gold);margin:24px 0;padding-left:20px;font-size:19px;font-style:italic}
+  details{border-top:1px solid var(--line);padding-top:16px;margin-bottom:24px}
+  summary{cursor:pointer;font-family:Arial,sans-serif;font-size:14px;font-weight:bold}
+  label.journal-label{font-family:Arial,sans-serif;font-size:14px;font-weight:bold;display:block;margin-bottom:8px}
+  textarea{width:100%;min-height:135px;border:1px solid #bcb9aa;border-radius:6px;padding:15px;font-size:16px;line-height:1.5;background:white;color:var(--ink);resize:vertical}
+  .complete{display:flex;gap:9px;align-items:center;font-family:Arial,sans-serif;font-size:14px;margin:16px 0}
+  .complete input{width:18px;height:18px;accent-color:var(--ink)}
+  .actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .button{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:6px;font-size:14px;padding:11px 17px}
+  .button.secondary{background:transparent;color:var(--ink)}
+  .button:disabled{opacity:.4;cursor:default}
+  .closing{background:#e9dfcb;border-radius:12px;padding:34px;margin-top:30px}
+  .closing h2{font-size:34px;font-weight:normal;line-height:1.2;margin:12px 0}
+  .closing .big{font-size:22px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+  footer{text-align:center;background:#193e38;color:#e0e4d9;padding:26px;font-size:12px}
+  footer p{max-width:820px;margin:8px auto}
+  .print-session{display:none}
+  @media(max-width:650px){
+    header{padding:44px 20px 32px}
+    .wrap{padding:22px 14px 35px}
+    nav{grid-template-columns:repeat(3,1fr)}
+    .map-card{padding:16px}
+    .banner,.body,.closing{padding:24px}
+    .columns{grid-template-columns:1fr;gap:12px}
+    .map text{font-size:17px}
+  }
+  @media print{
+    body{background:white;color:black}
+    header{background:white;color:black;padding:15px}
+    header:before{display:none}
+    header p,.eyebrow{color:#444}
+    h1{font-size:40px}
+    .wrap{max-width:none;padding:0}
+    .map-card,nav,.tools,.actions,.complete,#save-status,.storage-note,footer,.screen-study{display:none!important}
+    .print-session{display:block;break-before:page}
+    .study{border:1px solid #aaa;border-radius:0}
+    .banner{background:white;color:black;padding:25px;border-bottom:1px solid #aaa}
+    .banner .theme{color:#333}
+    .banner h2{font-size:32px}
+    .body{padding:22px}
+    .columns{display:block}
+    .closing{background:white;break-before:page}
+    textarea{min-height:110px}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Paul · A Life Poured Out</div>
+    <h1>Walk the Road<br>with Paul</h1>
+    <p>Six places. A transformed life.<br>A call to follow Christ faithfully.</p>
+    <p class="hero-line">He could not see every generation his letters would reach.<br>He could be faithful with the life Christ had given him.</p>
+  </header>
+
+  <div class="wrap">
+    <section class="intro">
+      <h2>A journey through grace, courage, and hope</h2>
+      <p>Follow selected moments from Paul’s life. At each stop, open your Bible, consider what the passage reveals, and choose one practical response.</p>
+      <p class="small">This is a devotional study based on Acts and Paul’s letters—not a new book of Scripture or a complete itinerary of his travels.</p>
+    </section>
+
+    <section class="map-card" aria-label="Journey overview">
+      <div class="map-heading">
+        <h2>Your road through the study</h2>
+        <span class="small">Choose a stop below to begin.</span>
+      </div>
+      <svg class="map" viewBox="0 0 900 170" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">Six selected stops in Paul's life</title>
+        <desc id="map-desc">Damascus, Antioch, Philippi, Ephesus, Jerusalem, and Rome, shown as a schematic study path rather than a geographic map.</desc>
+        <path d="M65 85 C145 10 195 160 270 85 S405 10 455 85 S595 160 650 85 S780 10 835 85" fill="none" stroke="#ad9569" stroke-width="3" stroke-dasharray="7 7"/>
+        <g fill="#fffaf0" stroke="#9d875f" stroke-width="2">
+          <circle data-map="0" cx="65" cy="85" r="19"/>
+          <circle data-map="1" cx="220" cy="85" r="19"/>
+          <circle data-map="2" cx="375" cy="85" r="19"/>
+          <circle data-map="3" cx="530" cy="85" r="19"/>
+          <circle data-map="4" cx="685" cy="85" r="19"/>
+          <circle data-map="5" cx="835" cy="85" r="19"/>
+        </g>
+        <g text-anchor="middle" fill="#29443a" font-size="14">
+          <text x="65" y="90">1</text><text x="220" y="90">2</text>
+          <text x="375" y="90">3</text><text x="530" y="90">4</text>
+          <text x="685" y="90">5</text><text x="835" y="90">6</text>
+          <text x="65" y="135">Damascus</text><text x="220" y="135">Antioch</text>
+          <text x="375" y="135">Philippi</text><text x="530" y="135">Ephesus</text>
+          <text x="685" y="135">Jerusalem</text><text x="835" y="135">Rome</text>
+        </g>
+      </svg>
+      <p class="small">Schematic only: Paul revisited places and made many other stops. Distances and directions here are not geographic.</p>
+      <nav aria-label="Study stops" id="stop-nav"></nav>
+      <div class="progress">
+        <progress id="progress" max="6" value="0" aria-label="Completed studies"></progress>
+        <span class="small" id="progress-text">0 of 6 stops completed</span>
+      </div>
+    </section>
+
+    <div id="study-area" class="screen-study"></div>
+    <div id="print-area"></div>
+
+    <section class="closing">
+      <div class="label">The road leads to a question</div>
+      <h2>What Am I Living For?</h2>
+      <p class="big">Almost two thousand years later, we still read Paul’s letters. But being remembered was not the center of his calling. Christ was.</p>
+      <p>In 2 Timothy 4:6–8, Paul describes finishing his course and keeping the faith. His hope is the crown of righteousness given by the Lord—and the passage extends that hope to all who have loved Christ’s appearing.</p>
+      <p>We need not invent details about Paul’s heavenly reward to rejoice in that promise. Nor must we become famous to live a life that matters to God.</p>
+      <blockquote>“But by the grace of God I am what I am.”<br><span class="small">1 Corinthians 15:10 · KJV excerpt</span></blockquote>
+      <p><strong>Read:</strong> 2 Timothy 4:6–8; 1 Corinthians 15:10.</p>
+      <label for="final-note" class="journal-label">By God’s grace, my next faithful step will be…</label>
+      <textarea id="final-note" placeholder="Choose one specific, realistic act of faithfulness."></textarea>
+      <div class="tools">
+        <button class="button" id="print-button">Print / Save as PDF</button>
+        <button class="button secondary" id="download-button">Download my responses</button>
+      </div>
+      <p class="small storage-note">Notes are saved in this browser when storage is available. This page does not transmit them. Someone using the same browser profile may see them. Download a copy to keep your responses.</p>
+      <p class="small" id="save-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <footer>
+    <p>Walk the Road with Paul · Paul: A Life Poured Out</p>
+    <p>Scripture quotations are identified as King James Version excerpts. Other titles, prayers, and reflections are devotional writing, not biblical quotations. Scripture links open an external Bible-reading site.</p>
+  </footer>
+
+  <script>
+  const stops = [
+    {
+      city:"Damascus", word:"Encounter", title:"Mercy Changed His Direction",
+      ref:"Acts 9:1–22; 1 Timothy 1:12–16", search:"Acts 9:1-22",
+      scene:"Saul traveled toward Damascus intending to arrest followers of Jesus. The risen Christ confronted him. Ananias then came to him, and the persecutor began proclaiming Jesus.",
+      insight:"His new life began with Christ’s mercy—not with a record of deserving it. His past was not excused, but it did not have the final word.",
+      observe:["What was Saul intending to do before Jesus met him?","What does Jesus’ question in Acts 9:4 reveal about His relationship with His followers?","How does Ananias help Saul take his first steps?"],
+      reflect:["Where might I need to admit that I am heading in the wrong direction?","Whom have I been tempted to place beyond the reach of God’s mercy?"],
+      action:"Name one attitude or action to turn away from. Choose one obedient step to take instead.",
+      prayer:"Lord Jesus, give me humility to hear You, courage to turn, and gratitude for mercy I could never earn.",
+      context:"Acts first introduces him as Saul. Acts 13:9 identifies Saul as also called Paul; Scripture does not say Jesus renamed him at his conversion.",
+      prompt:"Where does Christ need to change my direction?"
+    },
+    {
+      city:"Antioch", word:"Calling", title:"Set Apart. Sent Together.",
+      ref:"Acts 11:19–26; Acts 13:1–3", search:"Acts 13:1-3",
+      scene:"Barnabas brought Saul to Antioch, where they taught the church. Later, as the church’s prophets and teachers worshiped and fasted, the Holy Spirit directed them to set apart Barnabas and Saul for His work.",
+      insight:"Paul’s ministry was not a solitary adventure. Other believers welcomed him, taught alongside him, prayed, and participated in sending him.",
+      observe:["What do Barnabas and Saul do together in Acts 11?","What is the church doing when the call comes in Acts 13?","How does the community respond?"],
+      reflect:["Who has helped me grow in faith?","What gifts or responsibilities could I offer in service, without needing recognition?"],
+      action:"Thank someone who has strengthened your faith. Ask how you can serve alongside others in a practical way.",
+      prayer:"Holy Spirit, make me willing to serve. Keep me teachable, and help me recognize the people You have given me to walk beside.",
+      context:"This is Antioch in Syria, a major early Christian center—not Antioch in Pisidia, which Paul and Barnabas visit later in Acts 13.",
+      prompt:"How can I serve Christ with others rather than trying to do everything alone?"
+    },
+    {
+      city:"Philippi", word:"Endurance", title:"Prayer in the Midnight",
+      ref:"Acts 16:11–40", search:"Acts 16:11-40",
+      scene:"In Philippi, Lydia received the message and offered hospitality. Later, Paul and Silas were beaten and imprisoned. At midnight they prayed and sang. After an earthquake, Paul intervened to keep the jailer from harming himself.",
+      insight:"Their suffering was real, yet it did not erase their concern for another person. Faithfulness included prayer, witness, and practical care.",
+      observe:["How does Lydia respond to the gospel?","What are Paul and Silas doing before their circumstances change?","How does Paul protect the jailer, and what happens next?"],
+      reflect:["What helps me turn toward God when I am hurting?","Who needs care that I can offer—even within my own limitations?"],
+      action:"Offer one concrete encouragement to someone having a difficult week. If you need support yourself, ask a trustworthy person.",
+      prayer:"Father, meet me in difficult hours. Help me receive care and remain attentive to the people around me.",
+      context:"This account does not promise a miraculous release from every hardship. Paul also invokes his Roman citizenship in Acts 16:37; seeking lawful protection is not a failure of faith.",
+      prompt:"What faithful response is possible in my circumstances today?"
+    },
+    {
+      city:"Ephesus", word:"Faithfulness", title:"The Gospel Reshapes a Life",
+      ref:"Acts 19:1–20; Acts 20:17–38", search:"Acts 19:1-20",
+      scene:"Paul taught in Ephesus, and the message spread throughout the surrounding region. Acts describes people openly turning from former practices. Later, at Miletus, Paul summoned the Ephesian elders and spoke about his service, tears, trials, and concern for the church.",
+      insight:"Following Christ changes more than our vocabulary. It changes what we trust, how we live, and how we care for others.",
+      observe:["What signs of changed allegiance appear in Acts 19:18–20?","How does Paul describe his manner of serving in Acts 20?","What responsibilities does he give the elders?"],
+      reflect:["Is there a practice or priority that no longer fits my allegiance to Christ?","Am I using influence to care for people or to make myself important?"],
+      action:"Choose one habit to bring into line with your faith. Replace it with a concrete practice of truth, generosity, or care.",
+      prayer:"Jesus, let Your truth reach the ordinary choices of my life. Make my influence a means of serving, not controlling, others.",
+      context:"The farewell to the Ephesian elders takes place in Miletus, not in Ephesus. These passages connect Paul’s ministry in the city with his later farewell to its leaders.",
+      prompt:"What needs to change because I belong to Christ?"
+    },
+    {
+      city:"Jerusalem", word:"Courage", title:"Faithful When the Road Grew Costly",
+      ref:"Acts 21:17–36; Acts 22:22–29; Acts 23:11", search:"Acts 21:17-36",
+      scene:"Paul returned to Jerusalem, met with the church’s leaders, and was later seized by a crowd. Roman soldiers took him into custody. Amid accusation and danger, he testified and used the legal protections of his citizenship.",
+      insight:"Courage is not pretending danger is harmless. It is remaining faithful while receiving help and using appropriate protection.",
+      observe:["What happens when the crowd seizes Paul?","How does his citizenship affect events in Acts 22?","What reassurance does the Lord give in Acts 23:11?"],
+      reflect:["Where do fear or misunderstanding make it hard for me to act faithfully?","What wise counsel, practical help, or protection should I seek?"],
+      action:"Take one step you have delayed because of fear. If the situation is unsafe, make that step seeking appropriate help—not confronting danger alone.",
+      prayer:"Lord, give me courage joined with wisdom. Help me speak truth, receive support, and trust You with what I cannot control.",
+      context:"Paul’s imprisonment continues through Caesarea before his voyage toward Rome. Those events, including the shipwreck, are recorded in Acts 24–28 and are not shown as separate stops in this short study.",
+      prompt:"What would courageous and wise faithfulness look like for me?"
+    },
+    {
+      city:"Rome", word:"Witness", title:"Restricted—but Still Speaking",
+      ref:"Acts 28:16–31; Philippians 1:12–14", search:"Acts 28:16-31",
+      scene:"After a dangerous voyage, Paul arrived in Rome. Acts closes with him living under guard, welcoming visitors, and teaching about the Lord Jesus Christ.",
+      insight:"His circumstances restricted his freedom, but did not end his service. The final picture in Acts is not of worldly success, but of continued witness.",
+      observe:["What restrictions and freedoms does Paul have in Acts 28?","What subjects occupy his teaching?","How does Philippians 1:12–14 describe the gospel advancing amid imprisonment?"],
+      reflect:["Which limitation am I treating as the end of my usefulness?","What can I offer now without knowing how far its influence will reach?"],
+      action:"Write a short encouragement to one person. Include a Scripture reference and a specific expression of care.",
+      prayer:"Christ, show me the service still possible here. Help me be faithful today and leave the unseen results with You.",
+      context:"Acts does not narrate Paul’s death. Philippians is written during imprisonment, but its exact place of composition is debated. We use it here as a companion theme, not as proof of where it was written.",
+      prompt:"How can I serve Christ within the life I have today?"
+    }
+  ];
+
+  const key = "walk-road-paul-v1";
+  let state = {notes:Array(6).fill(""), completed:Array(6).fill(false), final:""};
+  let storageAvailable = true;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if(saved) {
+      state.notes = stops.map((_,i)=>typeof saved.notes?.[i]==="string" ? saved.notes[i] : "");
+      state.completed = stops.map((_,i)=>saved.completed?.[i]===true);
+      state.final = typeof saved.final==="string" ? saved.final : "";
+    }
+  } catch(e) { storageAvailable=false; }
+
+  let current=0;
+  const area=document.getElementById("study-area");
+  const nav=document.getElementById("stop-nav");
+  const status=document.getElementById("save-status");
+
+  function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function save() {
+    try {
+      localStorage.setItem(key,JSON.stringify(state));
+      storageAvailable=true;
+      status.textContent="Your responses are saved in this browser.";
+    } catch(e) {
+      storageAvailable=false;
+      status.textContent="Browser saving is unavailable. Download your responses to keep them.";
+    }
+    updateProgress();
+  }
+  function updateProgress() {
+    const count=state.completed.filter(Boolean).length;
+    document.getElementById("progress").value=count;
+    document.getElementById("progress-text").textContent=`${count} of 6 stops completed`;
+    [...nav.children].forEach((button,i)=>{
+      button.setAttribute("aria-pressed",String(i===current));
+      button.innerHTML=`${i+1}. ${stops[i].city}<span>${stops[i].word}${state.completed[i]?" · ✓":""}</span>`;
+    });
+    document.querySelectorAll("[data-map]").forEach(circle=>{
+      const i=Number(circle.dataset.map);
+      circle.setAttribute("fill",i===current?"#dfbd7d":state.completed[i]?"#c9d6c2":"#fffaf0");
+      circle.setAttribute("stroke",i===current?"#193e38":"#9d875f");
+    });
+  }
+  function markup(s,i,print=false) {
+    const url="https://www.biblegateway.com/passage/?search="+encodeURIComponent(s.search)+"&version=KJV";
+    return `<article class="study">
+      <section class="banner">
+        <div class="eyebrow">Stop ${i+1} of 6 · ${s.city} · ${s.word}</div>
+        <h2>${s.title}</h2>
+        <p class="theme">${s.insight}</p>
+      </section>
+      <section class="body">
+        <div class="reading"><strong>Read in your Bible:</strong> ${s.ref}
+          ${print?"":`<br><a href="${url}" target="_blank" rel="noopener noreferrer">Open the main passage ↗</a>`}
+        </div>
+        <h3>The scene</h3><p>${s.scene}</p>
+        <div class="columns">
+          <div><div class="label">Notice in Scripture</div><h3>Look closely</h3><ol>${s.observe.map(q=>`<li>${q}</li>`).join("")}</ol></div>
+          <div><div class="label">Bring it into your life</div><h3>Reflect honestly</h3><ol>${s.reflect.map(q=>`<li>${q}</li>`).join("")}</ol></div>
+        </div>
+        <div class="practice"><div class="label">One faithful step</div><p>${s.action}</p></div>
+        <blockquote>${s.prayer} Amen.</blockquote>
+        ${print?`<p><strong>Context note:</strong> ${s.context}</p>`:`<details><summary>A helpful context note</summary><p>${s.context}</p></details>`}
+        <label class="journal-label" ${print?"":'for="stop-note"'}>${s.prompt}</label>
+        ${print?`<div style="min-height:110px;border:1px solid #bbb;padding:14px;white-space:pre-wrap">${escapeHTML(state.notes[i])}</div>`:`<textarea id="stop-note" placeholder="Write a reflection, prayer, or next step…"></textarea>
+        <label class="complete"><input id="stop-complete" type="checkbox" ${state.completed[i]?"checked":""}> I have worked through this stop.</label>
+        <div class="actions">
+          <button class="button secondary" id="previous" ${i===0?"disabled":""}>← Previous stop</button>
+          <button class="button" id="next">${i===5?"Closing reflection ↓":"Next stop →"}</button>
+        </div>`}
+      </section>
+    </article>`;
+  }
+  function render(scroll=false) {
+    const s=stops[current];
+    area.innerHTML=markup(s,current);
+    const note=document.getElementById("stop-note");
+    note.value=state.notes[current];
+    note.addEventListener("input",()=>{state.notes[current]=note.value;save();});
+    document.getElementById("stop-complete").addEventListener("change",e=>{
+      state.completed[current]=e.target.checked;save();
+    });
+    document.getElementById("previous").addEventListener("click",()=>{
+      if(current>0){current--;render(true);}
+    });
+    document.getElementById("next").addEventListener("click",()=>{
+      if(current<5){current++;render(true);}
+      else document.querySelector(".closing").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    updateProgress();
+    if(scroll) area.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  stops.forEach((s,i)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.addEventListener("click",()=>{current=i;render(true);});
+    nav.appendChild(button);
+  });
+  const finalNote=document.getElementById("final-note");
+  finalNote.value=state.final;
+  finalNote.addEventListener("input",()=>{state.final=finalNote.value;save();});
+
+  function preparePrint() {
+    document.getElementById("print-area").innerHTML=stops.map((s,i)=>
+      `<div class="print-session">${markup(s,i,true)}</div>`).join("");
+  }
+  window.addEventListener("beforeprint",preparePrint);
+  document.getElementById("print-button").addEventListener("click",()=>{
+    preparePrint();window.print();
+  });
+  document.getElementById("download-button").addEventListener("click",()=>{
+    let text="WALK THE ROAD WITH PAUL\nPaul: A Life Poured Out\n\n";
+    stops.forEach((s,i)=>{
+      text+=`${i+1}. ${s.city} — ${s.title}\nRead: ${s.ref}\nCompleted: ${state.completed[i]?"Yes":"Not yet"}\n${s.prompt}\n${state.notes[i]||"(No response written)"}\n\n`;
+    });
+    text+="MY NEXT FAITHFUL STEP\n"+(state.final||"(No response written)");
+    const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download="walk-the-road-with-paul-my-responses.txt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  render();
+  status.textContent=storageAvailable
+    ?"Begin with one stop. Read slowly. Respond honestly."
+    :"Browser saving is unavailable. You can still download your responses.";
+  </script>
+</body>
+</html>
